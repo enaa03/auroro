@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Emergency Contact OKU - Form</title>
+  <meta name="description" content="Emergency Contact OKU - Receptionist form for guests" />
+  <style>
+    body { background: #b5d1f7; font-family: system-ui, Arial, sans-serif; color: #222; margin: 0; }
+    .container { max-width: 900px; background: #fff; margin: 30px auto; border-radius: 16px; box-shadow: 0 8px 36px #0001; overflow: hidden; }
+    .intro-img { width: 100%; height: 180px; object-fit: cover; display: block; }
+    .main-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+    @media (max-width: 900px) { .main-grid { grid-template-columns: 1fr; } .intro-img { height: 120px; } }
+    .left, .right { padding: 28px 20px 20px 20px; }
+    .left { border-right: 1px solid #f0f0f0; background: #fcfcff; }
+    @media (max-width: 900px) { .left { border-right: none; border-bottom: 1px solid #f0f0f0; } }
+    h1 { font-size: 1.4rem; margin-bottom: 12px; color: #0b63d6; }
+    label { display: block; margin: 10px 0 4px 0; font-weight: 500; }
+    input, textarea { width: 100%; padding: 7px; border: 1px solid #e0e7ff; border-radius: 7px; font-size: 1rem; resize: vertical; }
+    .row2 { display: flex; gap: 8px; }
+    .row2 > div { flex: 1; }
+    .section-title { font-size: 1.07rem; font-weight: bold; color: #2563eb; margin-top: 18px; margin-bottom: 3px; }
+    .actions { margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap; }
+    button, .actions a { background: #0b63d6; color: #fff; border: none; border-radius: 8px; padding: 9px 18px; font-weight: bold; font-size: 1rem; cursor: pointer; text-decoration: none; }
+    button:hover { background: #084baa; }
+    .lang-switch { text-align: right; margin-bottom: 14px; }
+    .lang-switch button { background: #e0e7ff; border: none; border-radius: 8px; padding: 7px 12px; margin-left: 6px; font-weight: bold; cursor: pointer; color: #1e293b; }
+    .card-preview { background: #fff; border-radius: 14px; box-shadow: 0 4px 18px #0001; padding: 20px; margin: 20px 0; }
+    .big { font-size: 1.18rem; font-weight: bold; margin-bottom: 6px; }
+    .contacts { margin: 10px 0; }
+    .contact { margin-bottom: 12px; padding: 7px 0; border-bottom: 1px solid #f2f2f2; display: flex; align-items: center; }
+    .contact:last-child { border-bottom: none; }
+    .contact-info { flex: 1; }
+    .btns a { text-decoration: none; background: #0b63d6; color: #fff; border-radius: 8px; padding: 7px 12px; margin-left: 8px; font-weight: bold; font-size: 0.96rem; }
+    .btns a.whatsapp { background: #22c55e; }
+    .btns a.call { background: #2563eb; }
+    .medical { background: #fffbe6; border: 1px solid #ffe58f; padding: 8px; border-radius: 8px; margin-top: 8px; font-size: 1rem; }
+    .meta { font-size: 0.89rem; color: #555; margin-top: 10px; }
+    .rescuer { background: #e0f7fa; border-radius: 10px; padding: 16px; margin-top: 16px; text-align: center; display: none; }
+    .rescuer .big { font-size: 2.1rem; }
+    .rescuer .meta { font-size: 1.05rem; margin-top: 10px; }
+    .success-message { color: #22c55e; font-weight: bold; margin: 12px 0 0 0; }
+    .thankyou-message { color: #0f2c52; font-size: 2.2rem; font-weight: bold; text-align: center; margin: 30px 0 10px 0; display:none; }
+    footer { font-size: 0.8rem; text-align: center; color: #888; margin: 20px 0 4px 0; }
+    @media print { .actions, .lang-switch, footer, .intro-img, .left {display:none} .right {grid-column: 1/-1; padding:10px;} .card-preview {box-shadow:none} }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img class="intro-img" src="https://i.postimg.cc/kMFrLRv9/kit.jpg" alt="kit" />
+    <div class="lang-switch">
+      <button onclick="setLang('ms')">BM</button>
+      <button onclick="setLang('en')">EN</button>
+    </div>
+    <div class="main-grid">
+      <div class="left">
+        <h1 id="formTitle">Receptionist Input (Code: 1)</h1>
+        <form id="contactForm" autocomplete="off" onsubmit="submitForm(event)">
+          <label id="labelName">Guest Name</label>
+          <input id="name" required />
+
+          <div class="section-title" id="labelContacts">Important Numbers</div>
+          <div class="row2">
+            <div><label id="labelPrimaryName">Guardian (Name)</label><input id="primaryName" /></div>
+            <div><label id="labelPrimaryRel">Relation</label><input id="primaryRel" /></div>
+          </div>
+          <div class="row2">
+            <div><label id="labelPrimaryPhone">Guardian Phone</label><input id="primaryPhone" /></div>
+            <div><label id="labelPrimaryWA">Guardian WhatsApp</label><input id="primaryWA" /></div>
+          </div>
+          <div class="row2">
+            <div><label id="labelHotelName">Hotel (Name/Room)</label><input id="hotelName" value="Hotel Tanjong Vista" /></div>
+            <div><label id="labelHotelPhone">Hotel Phone</label><input id="hotelPhone" value="096319988" /></div>
+          </div>
+          <div class="row2">
+            <div><label id="labelFamilyName">Family (Name)</label><input id="familyName" /></div>
+            <div><label id="labelFamilyRel">Relation</label><input id="familyRel" /></div>
+          </div>
+          <div class="row2">
+            <div><label id="labelFamilyPhone">Family Phone</label><input id="familyPhone" /></div>
+            <div><label id="labelFamilyWA">Family WhatsApp</label><input id="familyWA" /></div>
+          </div>
+          <div class="section-title" id="labelMedical">Medical Note</div>
+          <textarea id="medical" rows="2" placeholder="Example: Penicillin allergy. Blood: O+. Asthma - needs inhaler."></textarea>
+          <label id="labelHospital">Hospital/Reference</label>
+          <input id="hospital" placeholder="Example: Example Hospital / Address" />
+          <div class="actions">
+            <button type="button" onclick="toggleRescue()">Rescuer Mode</button>
+            <button type="button" onclick="window.print()">Print</button>
+            <button type="submit">Submit</button>
+          </div>
+          <div class="success-message" id="successMsg"></div>
+        </form>
+      </div>
+      <div class="right">
+        <div class="card-preview" id="preview-en">
+          <div class="big" id="pvNameEn">Name: -</div>
+          <div class="section-title">Important Numbers</div>
+          <div class="contacts">
+            <div class="contact">
+              <div class="contact-info">
+                <div id="pvPrimaryNameEn">Guardian:</div>
+                <div class="meta" id="pvPrimaryRelEn"></div>
+              </div>
+              <div class="btns">
+                <a id="pvPrimaryCallEn" class="call" href="#">Call</a>
+                <a id="pvPrimaryWAEn" class="whatsapp" href="#" target="_blank">WA</a>
+              </div>
+            </div>
+            <div class="contact">
+              <div class="contact-info">
+                <div id="pvHotelNameEn">Hotel: Hotel Tanjong Vista</div>
+              </div>
+              <div class="btns">
+                <a id="pvHotelCallEn" class="call" href="tel:096319988">Call</a>
+              </div>
+            </div>
+            <div class="contact">
+              <div class="contact-info">
+                <div id="pvFamilyNameEn">Family:</div>
+                <div class="meta" id="pvFamilyRelEn"></div>
+              </div>
+              <div class="btns">
+                <a id="pvFamilyCallEn" class="call" href="#">Call</a>
+                <a id="pvFamilyWAEn" class="whatsapp" href="#" target="_blank">WA</a>
+              </div>
+            </div>
+          </div>
+          <div class="section-title">Medical Note</div>
+          <div class="medical" id="pvMedicalEn"></div>
+          <div class="meta" id="pvHospitalEn"></div>
+        </div>
+        <div class="rescuer" id="rescuerCard">
+          <div class="big" id="rescuerName">-</div>
+          <div class="meta" id="rescuerMedical"></div>
+          <div style="margin:14px 0;">
+            <a id="rescuerCall" class="call" href="#">Call Guardian</a>
+            <a id="rescuerWA" class="whatsapp" href="#" target="_blank">WA</a>
+          </div>
+          <div class="meta" id="rescuerMsg">Show this card to first responders.<br>Press to call family.</div>
+        </div>
+      </div>
+    </div>
+    <div class="thankyou-message" id="thankyouMsg">THANK YOU</div>
+    <footer>Emergency Contact OKU — Filled by receptionist for OKU guests</footer>
+  </div>
+
+  <script>
+    // --- LANGUAGE ---
+    const labels = {
+      en: {formTitle:"Receptionist Input",labelName:"Guest Name",labelContacts:"Important Numbers",labelPrimaryName:"Guardian (Name)",labelPrimaryRel:"Relation",labelPrimaryPhone:"Guardian Phone",labelPrimaryWA:"Guardian WhatsApp",labelHotelName:"Hotel (Name/Room)",labelHotelPhone:"Hotel Phone",labelFamilyName:"Family (Name)",labelFamilyRel:"Relation",labelFamilyPhone:"Family Phone",labelFamilyWA:"Family WhatsApp",labelMedical:"Medical Note",labelHospital:"Hospital/Reference"},
+      ms: {formTitle:"Isian Resepsionis",labelName:"Nama Tetamu",labelContacts:"Nombor Penting",labelPrimaryName:"Penjaga (Nama)",labelPrimaryRel:"Hubungan",labelPrimaryPhone:"Telefon Penjaga",labelPrimaryWA:"WhatsApp Penjaga",labelHotelName:"Hotel (Nama/No Bilik)",labelHotelPhone:"Telefon Hotel",labelFamilyName:"Keluarga (Nama)",labelFamilyRel:"Hubungan",labelFamilyPhone:"Telefon Keluarga",labelFamilyWA:"WhatsApp Keluarga",labelMedical:"Nota Perubatan",labelHospital:"Hospital/Rujukan"}
+    };
+    let lang = "en";
+    function setLang(l){lang=l;for(let k in labels[l]){document.getElementById(k).innerText=labels[l][k];}document.getElementById('formTitle').innerText=labels[l].formTitle;}
+
+    // --- PREVIEW UPDATE ---
+    function updatePreview(){
+      const g = id=>document.getElementById(id).value.trim();
+      document.getElementById('pvNameEn').innerText="Name: "+(g('name')||"-");
+      document.getElementById('pvPrimaryNameEn').innerText="Guardian: "+(g('primaryName')||"-");
+      document.getElementById('pvPrimaryRelEn').innerText=g('primaryRel')?"Relation: "+g('primaryRel'):"";
+      document.getElementById('pvPrimaryCallEn').href=g('primaryPhone')?"tel:"+g('primaryPhone'):"#";
+      document.getElementById('pvPrimaryWAEn').href=g('primaryWA')?"https://wa.me/"+g('primaryWA').replace(/[^0-9]/g,''):"#";
+      document.getElementById('pvHotelNameEn').innerText="Hotel: "+(g('hotelName')||"-");
+      document.getElementById('pvHotelCallEn').href=g('hotelPhone')?"tel:"+g('hotelPhone'):"#";
+      document.getElementById('pvFamilyNameEn').innerText="Family: "+(g('familyName')||"-");
+      document.getElementById('pvFamilyRelEn').innerText=g('familyRel')?"Relation: "+g('familyRel'):"";
+      document.getElementById('pvFamilyCallEn').href=g('familyPhone')?"tel:"+g('familyPhone'):"#";
+      document.getElementById('pvFamilyWAEn').href=g('familyWA')?"https://wa.me/"+g('familyWA').replace(/[^0-9]/g,''):"#";
+      document.getElementById('pvMedicalEn').innerText=g('medical');
+      document.getElementById('pvHospitalEn').innerText=g('hospital')?"Hospital: "+g('hospital'):"";
+      document.getElementById('rescuerName').innerText=g('name')||"-";
+      document.getElementById('rescuerMedical').innerText=g('medical')||"-";
+      document.getElementById('rescuerCall').href=g('primaryPhone')?"tel:"+g('primaryPhone'):"#";
+      document.getElementById('rescuerWA').href=g('primaryWA')?"https://wa.me/"+g('primaryWA').replace(/[^0-9]/g,''):"#";
+    }
+    document.querySelectorAll("input,textarea").forEach(el=>el.addEventListener("input",updatePreview));
+
+    // --- TOGGLE RESCUER CARD ---
+    let rescueOn=false;
+    function toggleRescue(){rescueOn=!rescueOn;document.getElementById('rescuerCard').style.display=rescueOn?"block":"none";}
+
+    // --- SUBMIT ---
+    function submitForm(e){
+      e.preventDefault();
+      document.getElementById('successMsg').textContent="Data saved locally!";
+      document.getElementById('thankyouMsg').style.display="block";
+      playThankYouVoice();
+      localStorage.setItem("emergencyData", JSON.stringify(Object.fromEntries(new FormData(e.target))));
+    }
+
+    // --- THANK YOU VOICE ---
+    function playThankYouVoice(){
+      const msg=new SpeechSynthesisUtterance("Thank you for using Aurevo kit");
+      msg.lang="en-US"; msg.volume=0.5; msg.rate=0.95; msg.pitch=1.1;
+      window.speechSynthesis.speak(msg);
+    }
+
+    setLang('en'); updatePreview();
+  </script>
+</body>
+</html>
